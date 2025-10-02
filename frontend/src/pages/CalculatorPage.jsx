@@ -45,7 +45,8 @@ const CalculatorPage = () => {
       : parseFloat(measurements.shortSide);
 
     try {
-      const calculationResults = await calculateSlabMaterials(longSideMeters, shortSideMeters);
+      const discountPercentage = discount ? parseFloat(discount) : 0;
+      const calculationResults = await calculateSlabMaterials(longSideMeters, shortSideMeters, discountPercentage);
       setResults(calculationResults);
     } catch (error) {
       console.error('Error calculating materials:', error);
