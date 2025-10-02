@@ -47,11 +47,16 @@ export const calculateSlabMaterials = async (longSideMeters, shortSideMeters, di
   const mallaTotalPrice = Math.round(mallaArea * MALLA_PRICE);
 
   // Calculate totals
-  const totalPrice = semiviguetaTotalPrice + bovedillasTotalPrice + mallaTotalPrice;
+  const subtotalPrice = semiviguetaTotalPrice + bovedillasTotalPrice + mallaTotalPrice;
+  const discountAmount = Math.round(subtotalPrice * (discountPercentage / 100));
+  const totalPrice = subtotalPrice - discountAmount;
   const pricePerM2 = Math.round(totalPrice / area);
 
   return {
     area,
+    subtotalPrice,
+    discountPercentage,
+    discountAmount,
     totalPrice,
     pricePerM2,
     semiviguetas: {
