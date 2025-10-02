@@ -297,10 +297,19 @@ const CalculatorPage = () => {
             {/* Total Price */}
             <Card className="shadow-lg border-0 bg-gradient-to-r from-green-50 to-green-100 border-l-4 border-l-green-500">
               <CardContent className="p-6">
-                <div className="text-center space-y-2">
-                  {results.discountPercentage > 0 && (
-                    <>
-                      <div className="text-gray-600">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                  {/* Left side - Price per m² */}
+                  <div className="text-center md:text-left">
+                    <p className="text-2xl font-bold text-gray-700 mb-2">
+                      ${results.pricePerM2.toLocaleString()} /m²
+                    </p>
+                    <p className="text-gray-600">Precio Promedio</p>
+                  </div>
+                  
+                  {/* Right side - Total Price */}
+                  <div className="text-center md:text-right">
+                    {results.discountPercentage > 0 && (
+                      <div className="text-gray-600 mb-2">
                         <p className="text-xl line-through">
                           ${results.subtotalPrice.toLocaleString()}
                         </p>
@@ -308,17 +317,14 @@ const CalculatorPage = () => {
                           Descuento {results.discountPercentage}%: -${results.discountAmount.toLocaleString()}
                         </p>
                       </div>
-                    </>
-                  )}
-                  <p className="text-4xl font-bold text-green-700 mb-2">
-                    ${results.totalPrice.toLocaleString()}
-                  </p>
-                  <p className="text-lg text-gray-700 font-medium">
-                    {results.discountPercentage > 0 ? 'Precio Final' : 'Precio Total'}
-                  </p>
-                  <p className="text-sm text-gray-600 mt-2">
-                    <span className="font-medium">Nota:</span> Precio promedio ${results.pricePerM2.toLocaleString()} por m²
-                  </p>
+                    )}
+                    <p className="text-4xl font-bold text-green-700 mb-2">
+                      ${results.totalPrice.toLocaleString()}
+                    </p>
+                    <p className="text-lg text-gray-700 font-medium">
+                      {results.discountPercentage > 0 ? 'Precio Final' : 'Precio Total'}
+                    </p>
+                  </div>
                 </div>
               </CardContent>
             </Card>
