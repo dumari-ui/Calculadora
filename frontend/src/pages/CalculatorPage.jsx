@@ -300,10 +300,10 @@ const CalculatorPage = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
                   {/* Left side - Price per m² */}
                   <div className="text-center md:text-left">
-                    <p className="text-2xl font-bold text-gray-700 mb-2">
+                    <p className="text-lg font-semibold text-gray-600 mb-1">
                       ${results.pricePerM2.toLocaleString()} /m²
                     </p>
-                    <p className="text-gray-600">Precio Promedio</p>
+                    <p className="text-sm text-gray-500">Precio Promedio</p>
                   </div>
                   
                   {/* Right side - Total Price */}
