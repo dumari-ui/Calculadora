@@ -15,7 +15,7 @@ const CalculatorPage = () => {
     shortSideUnit: 'meters'
   });
   
-  const [discount, setDiscount] = useState('');
+  const [discount, setDiscount] = useState('0.0');
   
   const [results, setResults] = useState(null);
   const [isCalculating, setIsCalculating] = useState(false);
