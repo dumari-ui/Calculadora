@@ -177,94 +177,100 @@ const CalculatorPage = () => {
         {/* Results */}
         {results && (
           <div className="space-y-6">
-            {/* Area and Summary */}
+            {/* Area Summary */}
             <Card className="shadow-lg border-0 bg-gradient-to-r from-gray-50 to-blue-50">
               <CardContent className="p-6">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-                  <div>
-                    <p className="text-2xl font-bold text-gray-800">{results.area} m²</p>
-                    <p className="text-gray-600">Área Total</p>
-                  </div>
-                  <div>
-                    <p className="text-3xl font-bold text-blue-600">${results.totalPrice.toLocaleString()}</p>
-                    <p className="text-gray-600">Precio Total</p>
-                  </div>
-                  <div>
-                    <p className="text-2xl font-bold text-gray-700">${results.pricePerM2.toLocaleString()} /m²</p>
-                    <p className="text-gray-600">Precio Promedio</p>
-                  </div>
+                <div className="text-center">
+                  <p className="text-2xl font-bold text-gray-800 mb-2">{results.area} m²</p>
+                  <p className="text-gray-600">Área Total de la Losa</p>
                 </div>
               </CardContent>
             </Card>
 
-            {/* Materials Breakdown */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {/* Semiviguetas */}
-              <Card className="shadow-lg border-0 bg-white hover:shadow-xl transition-shadow">
-                <CardHeader className="bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-t-lg">
-                  <CardTitle className="flex items-center gap-2">
-                    <Package className="h-5 w-5" />
-                    Semiviguetas
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="p-6">
-                  <div className="text-center">
-                    <p className="text-3xl font-bold text-gray-800 mb-2">{results.semiviguetas.quantity}</p>
-                    <p className="text-gray-600 mb-3">piezas</p>
-                    <p className="text-sm text-gray-500">
-                      Longitud: {results.semiviguetas.length}m c/u
-                    </p>
-                    <p className="text-lg font-semibold text-blue-600 mt-3">
-                      ${results.semiviguetas.price.toLocaleString()}
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
+            {/* Materials Table */}
+            <Card className="shadow-lg border-0 bg-white">
+              <CardHeader className="bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-t-lg">
+                <CardTitle className="text-xl text-center">
+                  Desglose de Materiales
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-0">
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead className="bg-gray-50">
+                      <tr>
+                        <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700 border-b">Material</th>
+                        <th className="px-6 py-4 text-center text-sm font-semibold text-gray-700 border-b">Cantidad</th>
+                        <th className="px-6 py-4 text-center text-sm font-semibold text-gray-700 border-b">Unidad</th>
+                        <th className="px-6 py-4 text-center text-sm font-semibold text-gray-700 border-b">Especificación</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-200">
+                      <tr className="hover:bg-blue-50 transition-colors">
+                        <td className="px-6 py-4 font-medium text-gray-800">
+                          <div className="flex items-center gap-2">
+                            <Package className="h-5 w-5 text-blue-600" />
+                            Semiviguetas
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 text-center text-lg font-bold text-gray-800">
+                          {results.semiviguetas.quantity}
+                        </td>
+                        <td className="px-6 py-4 text-center text-gray-600">piezas</td>
+                        <td className="px-6 py-4 text-center text-gray-600">
+                          Longitud: {results.semiviguetas.length}m c/u
+                        </td>
+                      </tr>
+                      <tr className="hover:bg-gray-50 transition-colors">
+                        <td className="px-6 py-4 font-medium text-gray-800">
+                          <div className="flex items-center gap-2">
+                            <Grid3X3 className="h-5 w-5 text-gray-600" />
+                            Bovedillas
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 text-center text-lg font-bold text-gray-800">
+                          {results.bovedillas.quantity}
+                        </td>
+                        <td className="px-6 py-4 text-center text-gray-600">piezas</td>
+                        <td className="px-6 py-4 text-center text-gray-600">
+                          15x25x77 cm
+                        </td>
+                      </tr>
+                      <tr className="hover:bg-blue-50 transition-colors">
+                        <td className="px-6 py-4 font-medium text-gray-800">
+                          <div className="flex items-center gap-2">
+                            <Grid3X3 className="h-5 w-5 text-blue-500" />
+                            Malla
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 text-center text-lg font-bold text-gray-800">
+                          {results.malla.area}
+                        </td>
+                        <td className="px-6 py-4 text-center text-gray-600">m²</td>
+                        <td className="px-6 py-4 text-center text-gray-600">
+                          6x6-10-10 + 10% traslape
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </CardContent>
+            </Card>
 
-              {/* Bovedillas */}
-              <Card className="shadow-lg border-0 bg-white hover:shadow-xl transition-shadow">
-                <CardHeader className="bg-gradient-to-r from-gray-500 to-gray-600 text-white rounded-t-lg">
-                  <CardTitle className="flex items-center gap-2">
-                    <Grid3X3 className="h-5 w-5" />
-                    Bovedillas
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="p-6">
-                  <div className="text-center">
-                    <p className="text-3xl font-bold text-gray-800 mb-2">{results.bovedillas.quantity}</p>
-                    <p className="text-gray-600 mb-3">piezas</p>
-                    <p className="text-sm text-gray-500">
-                      15x25x77 cm
-                    </p>
-                    <p className="text-lg font-semibold text-blue-600 mt-3">
-                      ${results.bovedillas.price.toLocaleString()}
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Malla */}
-              <Card className="shadow-lg border-0 bg-white hover:shadow-xl transition-shadow">
-                <CardHeader className="bg-gradient-to-r from-blue-400 to-blue-500 text-white rounded-t-lg">
-                  <CardTitle className="flex items-center gap-2">
-                    <Grid3X3 className="h-5 w-5" />
-                    Malla
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="p-6">
-                  <div className="text-center">
-                    <p className="text-3xl font-bold text-gray-800 mb-2">{results.malla.area}</p>
-                    <p className="text-gray-600 mb-3">m²</p>
-                    <p className="text-sm text-gray-500">
-                      6x6-10-10 + 10% traslape
-                    </p>
-                    <p className="text-lg font-semibold text-blue-600 mt-3">
-                      ${results.malla.price.toLocaleString()}
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+            {/* Total Price */}
+            <Card className="shadow-lg border-0 bg-gradient-to-r from-green-50 to-green-100 border-l-4 border-l-green-500">
+              <CardContent className="p-6">
+                <div className="text-center">
+                  <p className="text-4xl font-bold text-green-700 mb-2">
+                    ${results.totalPrice.toLocaleString()}
+                  </p>
+                  <p className="text-lg text-gray-700 font-medium">Precio Total</p>
+                  <p className="text-sm text-gray-600 mt-2">
+                    <span className="font-medium">Nota:</span> Precio promedio ${results.pricePerM2.toLocaleString()} por m²
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         )}
       </div>
