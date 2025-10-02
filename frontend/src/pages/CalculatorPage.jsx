@@ -164,6 +164,32 @@ const CalculatorPage = () => {
                   </Select>
                 </div>
               </div>
+
+              {/* Discount */}
+              <div className="space-y-2">
+                <Label htmlFor="discount" className="text-gray-700 font-medium">
+                  Descuento (Opcional)
+                </Label>
+                <div className="flex gap-2">
+                  <Input
+                    id="discount"
+                    type="number"
+                    step="0.1"
+                    min="0"
+                    max="10"
+                    placeholder="Ej: 5"
+                    value={discount}
+                    onChange={(e) => handleDiscountChange(e.target.value)}
+                    className="flex-1"
+                  />
+                  <div className="flex items-center px-3 py-2 bg-gray-100 border border-gray-300 rounded-md text-gray-600 font-medium">
+                    %
+                  </div>
+                </div>
+                <p className="text-xs text-gray-500">
+                  Máximo 10% de descuento permitido
+                </p>
+              </div>
             </div>
 
             <div className="flex gap-4 mt-6">
