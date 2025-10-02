@@ -63,7 +63,7 @@ const CalculatorPage = () => {
       shortSide: '',
       shortSideUnit: 'meters'
     });
-    setDiscount('');
+    setDiscount('0.0');
     setResults(null);
   };
 
