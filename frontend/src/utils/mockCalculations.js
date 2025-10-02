@@ -22,7 +22,7 @@ function getSemiviguetaPrice(length) {
   return priceRange ? priceRange.price : SEMIVIGUETA_PRICES[SEMIVIGUETA_PRICES.length - 1].price;
 }
 
-export const calculateSlabMaterials = async (longSideMeters, shortSideMeters) => {
+export const calculateSlabMaterials = async (longSideMeters, shortSideMeters, discountPercentage = 0) => {
   // Simulate API delay
   await new Promise(resolve => setTimeout(resolve, 800));
 
