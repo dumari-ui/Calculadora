@@ -371,6 +371,88 @@ const CalculatorPage = () => {
                 </div>
               </CardContent>
             </Card>
+
+            {/* Generate Quotation Button */}
+            <Card className="shadow-lg border-0 bg-white">
+              <CardContent className="p-6 text-center">
+                <Dialog open={showQuotationDialog} onOpenChange={setShowQuotationDialog}>
+                  <DialogTrigger asChild>
+                    <Button 
+                      className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg font-medium"
+                    >
+                      <FileText className="h-5 w-5 mr-2" />
+                      Generar Cotización PDF
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-md">
+                    <DialogHeader>
+                      <DialogTitle className="text-xl font-bold text-gray-800">
+                        Datos para la Cotización
+                      </DialogTitle>
+                    </DialogHeader>
+                    <div className="space-y-4 py-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="clientName" className="text-gray-700 font-medium">
+                          Nombre del Cliente *
+                        </Label>
+                        <Input
+                          id="clientName"
+                          placeholder="Ej: Juan Pérez"
+                          value={clientData.name}
+                          onChange={(e) => handleClientDataChange('name', e.target.value)}
+                          className="w-full"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="projectName" className="text-gray-700 font-medium">
+                          Nombre de la Obra *
+                        </Label>
+                        <Input
+                          id="projectName"
+                          placeholder="Ej: Casa Residencial Los Pinos"
+                          value={clientData.project}
+                          onChange={(e) => handleClientDataChange('project', e.target.value)}
+                          className="w-full"
+                        />
+                      </div>
+                      <div className="bg-gray-50 p-3 rounded-lg">
+                        <p className="text-sm text-gray-600">
+                          <span className="font-medium">Fecha:</span> {new Date().toLocaleDateString('es-MX', {
+                            day: '2-digit',
+                            month: 'long',
+                            year: 'numeric'
+                          })}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex gap-3">
+                      <Button
+                        variant="outline"
+                        onClick={() => setShowQuotationDialog(false)}
+                        className="flex-1"
+                        disabled={isGeneratingPDF}
+                      >
+                        Cancelar
+                      </Button>
+                      <Button
+                        onClick={handleGenerateQuotation}
+                        disabled={isGeneratingPDF || !clientData.name.trim() || !clientData.project.trim()}
+                        className="flex-1 bg-blue-600 hover:bg-blue-700"
+                      >
+                        {isGeneratingPDF ? (
+                          'Generando...'
+                        ) : (
+                          <>
+                            <Download className="h-4 w-4 mr-2" />
+                            Generar PDF
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                  </DialogContent>
+                </Dialog>
+              </CardContent>
+            </Card>
           </div>
         )}
       </div>
