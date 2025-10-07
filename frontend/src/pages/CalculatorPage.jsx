@@ -21,6 +21,14 @@ const CalculatorPage = () => {
   
   const [results, setResults] = useState(null);
   const [isCalculating, setIsCalculating] = useState(false);
+  
+  // Quotation state
+  const [showQuotationDialog, setShowQuotationDialog] = useState(false);
+  const [clientData, setClientData] = useState({
+    name: '',
+    project: ''
+  });
+  const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
 
   const handleInputChange = (field, value) => {
     setMeasurements(prev => ({
