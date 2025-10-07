@@ -84,6 +84,39 @@ const CalculatorPage = () => {
     }
   };
 
+  const handleClientDataChange = (field, value) => {
+    setClientData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const handleGenerateQuotation = async () => {
+    if (!clientData.name.trim() || !clientData.project.trim()) {
+      alert('Por favor completa el nombre del cliente y la obra');
+      return;
+    }
+
+    setIsGeneratingPDF(true);
+    
+    try {
+      await generateQuotationPDF({
+        clientData,
+        measurements,
+        results,
+        date: new Date()
+      });
+      
+      setShowQuotationDialog(false);
+      setClientData({ name: '', project: '' });
+    } catch (error) {
+      console.error('Error generating PDF:', error);
+      alert('Error al generar la cotización. Por favor intenta de nuevo.');
+    } finally {
+      setIsGeneratingPDF(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-gray-100 p-4">
       <div className="max-w-4xl mx-auto">
