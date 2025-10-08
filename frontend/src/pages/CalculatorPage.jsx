@@ -28,7 +28,6 @@ const CalculatorPage = () => {
     name: '',
     project: ''
   });
-  // Removed PDF generation state
 
   const handleInputChange = (field, value) => {
     setMeasurements(prev => ({
@@ -100,8 +99,6 @@ const CalculatorPage = () => {
     setShowQuotationDialog(false);
     setShowPreviewDialog(true);
   };
-
-  // Function removed - no PDF download needed
 
   const handleBackToForm = () => {
     setShowPreviewDialog(false);
@@ -403,7 +400,7 @@ const CalculatorPage = () => {
                       className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg font-medium"
                     >
                       <FileText className="h-5 w-5 mr-2" />
-                      Generar Cotización PDF
+                      Ver Cotización
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="sm:max-w-md">
@@ -452,7 +449,6 @@ const CalculatorPage = () => {
                         variant="outline"
                         onClick={() => setShowQuotationDialog(false)}
                         className="flex-1"
-                        disabled={isGeneratingPDF}
                       >
                         Cancelar
                       </Button>
@@ -473,7 +469,7 @@ const CalculatorPage = () => {
                   <DialogContent className="sm:max-w-4xl max-h-[90vh] overflow-y-auto">
                     <DialogHeader>
                       <DialogTitle className="text-xl font-bold text-gray-800">
-                        Previsualización de la Cotización
+                        Cotización - {clientData.name}
                       </DialogTitle>
                     </DialogHeader>
                     
