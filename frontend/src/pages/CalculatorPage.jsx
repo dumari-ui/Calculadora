@@ -105,104 +105,147 @@ const CalculatorPage = () => {
     setShowQuotationDialog(true);
   };
 
-  const handlePrintQuotation = () => {
-    // Create a new window with just the quotation content for printing
-    const printWindow = window.open('', '_blank', 'width=800,height=900');
+  const handleMobileQuotation = () => {
+    // Create a mobile-optimized view for easy screenshot
+    const mobileWindow = window.open('', '_blank');
     const quotationContent = document.querySelector('[data-print="quotation"]').innerHTML;
     
-    printWindow.document.write(`
+    mobileWindow.document.write(`
       <html>
         <head>
           <title>Cotización Dumari - ${clientData.name}</title>
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
           <style>
+            * { box-sizing: border-box; }
             body { 
               font-family: Arial, sans-serif; 
-              margin: 20px; 
+              margin: 0;
+              padding: 15px; 
               background: white;
               color: black;
+              line-height: 1.4;
+            }
+            .mobile-header {
+              background: #3b82f6;
+              color: white;
+              padding: 10px;
+              text-align: center;
+              margin: -15px -15px 20px -15px;
+              font-size: 14px;
+              font-weight: bold;
             }
             table { 
               width: 100%; 
               border-collapse: collapse; 
-              margin: 20px 0; 
+              margin: 15px 0;
+              font-size: 12px;
             }
             th, td { 
               border: 1px solid #333; 
-              padding: 12px 8px; 
+              padding: 8px 4px; 
               text-align: left; 
             }
             th { 
               background-color: #3b82f6; 
               color: white; 
               font-weight: bold;
+              font-size: 11px;
             }
             .header { 
               display: flex; 
               justify-content: space-between; 
-              margin-bottom: 30px; 
+              margin-bottom: 20px; 
               align-items: center;
+              flex-wrap: wrap;
             }
             .logo { 
               background-color: #3b82f6; 
               color: white; 
               border-radius: 50%; 
-              width: 60px; 
-              height: 60px; 
+              width: 50px; 
+              height: 50px; 
               display: flex; 
               align-items: center; 
               justify-content: center; 
-              font-size: 24px; 
+              font-size: 20px; 
               font-weight: bold; 
+            }
+            .company-info h1 { 
+              font-size: 24px; 
+              margin: 0; 
+              color: #1f2937;
+            }
+            .company-info p { 
+              font-size: 12px; 
+              margin: 0; 
+              color: #6b7280;
+            }
+            .date-info { 
+              font-size: 10px; 
+              color: #6b7280;
+              text-align: right;
             }
             .price-box { 
               border: 2px solid #3b82f6; 
               background-color: #f8fafc; 
-              padding: 20px; 
+              padding: 15px; 
               border-radius: 8px; 
-              margin-top: 20px; 
+              margin-top: 15px; 
+              text-align: center;
             }
-            .print-instructions {
-              position: fixed;
-              top: 10px;
-              right: 10px;
-              background: #3b82f6;
-              color: white;
+            .total-price {
+              font-size: 20px;
+              font-weight: bold;
+              color: #1f2937;
+              margin: 5px 0;
+            }
+            .section-title {
+              font-size: 14px;
+              font-weight: bold;
+              color: #3b82f6;
+              margin: 15px 0 8px 0;
+            }
+            .client-info, .project-info {
+              background: #f9fafb;
               padding: 10px;
               border-radius: 5px;
+              margin: 10px 0;
               font-size: 12px;
-              z-index: 1000;
             }
-            @media print { 
-              body { margin: 0; }
-              .print-instructions { display: none; }
+            .footer {
+              margin-top: 20px;
+              padding-top: 15px;
+              border-top: 1px solid #e5e7eb;
+              font-size: 10px;
+              color: #6b7280;
+              text-align: center;
             }
           </style>
         </head>
         <body>
-          <div class="print-instructions">
-            💡 Para guardar como PDF:<br>
-            Ctrl+P → Destino: Guardar como PDF
+          <div class="mobile-header">
+            📱 Toma captura de pantalla de esta cotización 📸
           </div>
           ${quotationContent}
+          <div class="footer">
+            <p>💡 Para guardar: Toma captura de pantalla completa</p>
+            <p>📱 Android: Vol- + Encendido | iPhone: Vol+ + Botón lateral</p>
+          </div>
           <script>
-            // No cerrar automáticamente la ventana
-            window.addEventListener('beforeprint', function() {
-              console.log('Imprimiendo...');
-            });
-            
-            // Mostrar instrucciones al cargar
+            // Ajustar para móvil
             setTimeout(function() {
-              if (!window.matchMedia('print').matches) {
-                alert('Esta ventana está lista para guardar como PDF.\\n\\n📋 Instrucciones:\\n1. Presiona Ctrl+P (Cmd+P en Mac)\\n2. Selecciona "Guardar como PDF" como destino\\n3. Elige la ubicación y guarda\\n\\n✨ La ventana se mantendrá abierta hasta que la cierres.');
+              // Mostrar alerta con instrucciones para móvil
+              if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+                alert('📱 COTIZACIÓN LISTA PARA GUARDAR\\n\\n📸 CAPTURA DE PANTALLA:\\n• Android: Vol- + Botón Encendido\\n• iPhone: Vol+ + Botón Lateral\\n\\n💾 O usa el menú de compartir del navegador para guardar como PDF\\n\\n✅ Esta página permanecerá abierta');
               }
-            }, 500);
+            }, 800);
           </script>
         </body>
       </html>
     `);
     
-    printWindow.document.close();
-    printWindow.focus();
+    mobileWindow.document.close();
+    mobileWindow.focus();
   };
 
   return (
