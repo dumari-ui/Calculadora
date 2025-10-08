@@ -5,7 +5,7 @@ import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog';
-import { Calculator, Building2, Package, Grid3X3, FileText, Download, ArrowLeft, Eye } from 'lucide-react';
+import { Calculator, Building2, Package, Grid3X3, FileText, Download, ArrowLeft, Eye, Printer } from 'lucide-react';
 import { calculateSlabMaterials } from '../utils/mockCalculations';
 import { generateQuotationPDF } from '../utils/pdfGenerator';
 
