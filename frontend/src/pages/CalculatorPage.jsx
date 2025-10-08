@@ -498,7 +498,7 @@ const CalculatorPage = () => {
                     </DialogHeader>
                     
                     {/* PDF Preview */}
-                    <div className="bg-white border rounded-lg p-8 shadow-lg" style={{ fontFamily: 'Arial, sans-serif' }}>
+                    <div className="bg-white border rounded-lg p-8 shadow-lg" style={{ fontFamily: 'Arial, sans-serif' }} data-print="quotation">
                       {/* Header */}
                       <div className="flex items-start justify-between mb-8">
                         <div className="flex items-center gap-4">
