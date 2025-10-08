@@ -651,14 +651,14 @@ const CalculatorPage = () => {
                     </div>
 
                     {/* Preview Actions */}
-                    <div className="flex gap-3 pt-4 border-t">
+                    <div className="flex gap-2 pt-4 border-t">
                       <Button
                         onClick={handleBackToForm}
                         variant="outline"
                         className="flex-1"
                       >
                         <ArrowLeft className="h-4 w-4 mr-2" />
-                        Editar Datos
+                        Editar
                       </Button>
                       <Button
                         onClick={() => setShowPreviewDialog(false)}
@@ -672,15 +672,27 @@ const CalculatorPage = () => {
                         className="flex-1 bg-blue-600 hover:bg-blue-700 text-white"
                       >
                         <Printer className="h-4 w-4 mr-2" />
-                        Imprimir / Guardar
+                        Ventana PDF
                       </Button>
                     </div>
                     
                     {/* Instructions */}
-                    <div className="mt-3 p-3 bg-blue-50 rounded-lg">
-                      <p className="text-sm text-blue-700">
-                        💡 <strong>Para guardar como imagen:</strong> Usa "Imprimir/Guardar" y selecciona "Guardar como PDF" o toma captura de pantalla de esta vista.
-                      </p>
+                    <div className="mt-3 p-4 bg-gradient-to-r from-blue-50 to-green-50 rounded-lg border border-blue-200">
+                      <h4 className="font-semibold text-blue-800 mb-2">📥 Opciones para Guardar:</h4>
+                      <div className="text-sm space-y-2">
+                        <div className="flex items-start gap-2">
+                          <span className="text-blue-600 font-bold">1.</span>
+                          <span className="text-blue-700">
+                            <strong>Ventana PDF:</strong> Abre una ventana especial que permanece abierta. Luego usa Ctrl+P y selecciona "Guardar como PDF"
+                          </span>
+                        </div>
+                        <div className="flex items-start gap-2">
+                          <span className="text-green-600 font-bold">2.</span>
+                          <span className="text-green-700">
+                            <strong>Captura de pantalla:</strong> Toma captura de esta previsualización directamente desde tu navegador
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </DialogContent>
                 </Dialog>
