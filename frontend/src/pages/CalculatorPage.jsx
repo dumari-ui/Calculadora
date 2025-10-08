@@ -24,6 +24,7 @@ const CalculatorPage = () => {
   
   // Quotation state
   const [showQuotationDialog, setShowQuotationDialog] = useState(false);
+  const [showPreviewDialog, setShowPreviewDialog] = useState(false);
   const [clientData, setClientData] = useState({
     name: '',
     project: ''
