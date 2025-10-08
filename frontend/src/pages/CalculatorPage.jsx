@@ -380,9 +380,6 @@ const CalculatorPage = () => {
           </style>
         </head>
         <body>
-          <div class="mobile-header">
-            📱 COTIZACIÓN DUMARI - LISTA PARA GUARDAR 📸
-          </div>
           
           <!-- Company Header -->
           <div class="company-header">
