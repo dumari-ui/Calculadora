@@ -446,18 +446,12 @@ const CalculatorPage = () => {
                         Cancelar
                       </Button>
                       <Button
-                        onClick={handleGenerateQuotation}
-                        disabled={isGeneratingPDF || !clientData.name.trim() || !clientData.project.trim()}
+                        onClick={handlePreviewQuotation}
+                        disabled={!clientData.name.trim() || !clientData.project.trim()}
                         className="flex-1 bg-blue-600 hover:bg-blue-700"
                       >
-                        {isGeneratingPDF ? (
-                          'Generando...'
-                        ) : (
-                          <>
-                            <Download className="h-4 w-4 mr-2" />
-                            Generar PDF
-                          </>
-                        )}
+                        <Eye className="h-4 w-4 mr-2" />
+                        Previsualizar
                       </Button>
                     </div>
                   </DialogContent>
