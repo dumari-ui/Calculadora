@@ -288,12 +288,12 @@ const CalculatorPage = () => {
             /* PRICE SECTION - SUPER HIGHLIGHTED */
             .price-section { 
               background: linear-gradient(135deg, #dcfce7, #16a34a);
-              border: 4px solid #16a34a; 
-              border-radius: 12px;
-              padding: 20px; 
-              margin: 20px 0;
+              border: 3px solid #16a34a; 
+              border-radius: 8px;
+              padding: 12px; 
+              margin: 10px 0;
               text-align: center;
-              box-shadow: 0 6px 12px rgba(22, 163, 74, 0.3);
+              box-shadow: 0 3px 6px rgba(22, 163, 74, 0.3);
               position: relative;
             }
             .price-section::before {
