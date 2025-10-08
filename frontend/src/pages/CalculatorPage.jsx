@@ -107,33 +107,102 @@ const CalculatorPage = () => {
 
   const handlePrintQuotation = () => {
     // Create a new window with just the quotation content for printing
-    const printWindow = window.open('', '_blank');
+    const printWindow = window.open('', '_blank', 'width=800,height=900');
     const quotationContent = document.querySelector('[data-print="quotation"]').innerHTML;
     
     printWindow.document.write(`
       <html>
         <head>
-          <title>Cotización Dumari</title>
+          <title>Cotización Dumari - ${clientData.name}</title>
           <style>
-            body { font-family: Arial, sans-serif; margin: 20px; }
-            table { width: 100%; border-collapse: collapse; margin: 20px 0; }
-            th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-            th { background-color: #3b82f6; color: white; }
-            .header { display: flex; justify-content: space-between; margin-bottom: 30px; }
-            .logo { background-color: #3b82f6; color: white; border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; }
-            .price-box { border: 2px solid #3b82f6; background-color: #f8fafc; padding: 20px; border-radius: 8px; margin-top: 20px; }
-            @media print { body { margin: 0; } }
+            body { 
+              font-family: Arial, sans-serif; 
+              margin: 20px; 
+              background: white;
+              color: black;
+            }
+            table { 
+              width: 100%; 
+              border-collapse: collapse; 
+              margin: 20px 0; 
+            }
+            th, td { 
+              border: 1px solid #333; 
+              padding: 12px 8px; 
+              text-align: left; 
+            }
+            th { 
+              background-color: #3b82f6; 
+              color: white; 
+              font-weight: bold;
+            }
+            .header { 
+              display: flex; 
+              justify-content: space-between; 
+              margin-bottom: 30px; 
+              align-items: center;
+            }
+            .logo { 
+              background-color: #3b82f6; 
+              color: white; 
+              border-radius: 50%; 
+              width: 60px; 
+              height: 60px; 
+              display: flex; 
+              align-items: center; 
+              justify-content: center; 
+              font-size: 24px; 
+              font-weight: bold; 
+            }
+            .price-box { 
+              border: 2px solid #3b82f6; 
+              background-color: #f8fafc; 
+              padding: 20px; 
+              border-radius: 8px; 
+              margin-top: 20px; 
+            }
+            .print-instructions {
+              position: fixed;
+              top: 10px;
+              right: 10px;
+              background: #3b82f6;
+              color: white;
+              padding: 10px;
+              border-radius: 5px;
+              font-size: 12px;
+              z-index: 1000;
+            }
+            @media print { 
+              body { margin: 0; }
+              .print-instructions { display: none; }
+            }
           </style>
         </head>
-        <body>${quotationContent}</body>
+        <body>
+          <div class="print-instructions">
+            💡 Para guardar como PDF:<br>
+            Ctrl+P → Destino: Guardar como PDF
+          </div>
+          ${quotationContent}
+          <script>
+            // No cerrar automáticamente la ventana
+            window.addEventListener('beforeprint', function() {
+              console.log('Imprimiendo...');
+            });
+            
+            // Mostrar instrucciones al cargar
+            setTimeout(function() {
+              if (!window.matchMedia('print').matches) {
+                alert('Esta ventana está lista para guardar como PDF.\\n\\n📋 Instrucciones:\\n1. Presiona Ctrl+P (Cmd+P en Mac)\\n2. Selecciona "Guardar como PDF" como destino\\n3. Elige la ubicación y guarda\\n\\n✨ La ventana se mantendrá abierta hasta que la cierres.');
+              }
+            }, 500);
+          </script>
+        </body>
       </html>
     `);
     
     printWindow.document.close();
-    setTimeout(() => {
-      printWindow.print();
-      printWindow.close();
-    }, 250);
+    printWindow.focus();
   };
 
   return (
