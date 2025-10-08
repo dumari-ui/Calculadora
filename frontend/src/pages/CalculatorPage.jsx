@@ -470,7 +470,7 @@ const CalculatorPage = () => {
             <div class="final-price">$${totalPrice.toLocaleString()}</div>
             <div class="price-label">${hasDiscount ? 'Precio Final' : 'Precio Total'}</div>
             <div class="price-detail">Precio promedio: $${pricePerM2.toLocaleString()} por m²</div>
-            <div class="area-info">Área: ${area} m² | ${clientData.name}</div>
+            <div class="area-info">Área: ${area} m²</div>
           </div>
           
           <!-- Footer -->
