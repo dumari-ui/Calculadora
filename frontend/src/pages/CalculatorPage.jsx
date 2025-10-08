@@ -265,7 +265,7 @@ const CalculatorPage = () => {
             }
             th, td { 
               border: 1px solid #374151; 
-              padding: 8px 4px; 
+              padding: 4px 2px; 
               text-align: center; 
             }
             th { 
