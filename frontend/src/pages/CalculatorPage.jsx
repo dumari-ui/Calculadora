@@ -29,7 +29,7 @@ const CalculatorPage = () => {
     name: '',
     project: ''
   });
-  const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
+  // Removed PDF generation state
 
   const handleInputChange = (field, value) => {
     setMeasurements(prev => ({
