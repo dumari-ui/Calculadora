@@ -167,7 +167,7 @@ const CalculatorPage = () => {
               box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
             }
             .company-name { 
-              font-size: 28px; 
+              font-size: 22px; 
               font-weight: bold;
               color: #1f2937;
               text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
