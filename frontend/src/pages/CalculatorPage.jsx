@@ -259,9 +259,9 @@ const CalculatorPage = () => {
             table { 
               width: 100%; 
               border-collapse: collapse; 
-              margin: 15px 0;
-              font-size: 11px;
-              box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+              margin: 8px 0;
+              font-size: 10px;
+              box-shadow: 0 1px 2px rgba(0,0,0,0.1);
             }
             th, td { 
               border: 1px solid #374151; 
