@@ -478,6 +478,8 @@ const CalculatorPage = () => {
           <!-- Footer -->
           <div class="footer">
             <div class="footer-text">Esta cotización tiene vigencia de 30 días.</div>
+            <div class="footer-text"><strong>Material a pie de carro.</strong></div>
+            <div class="footer-text"><strong>Precios sujetos sin previo aviso.</strong></div>
             <div class="footer-text">Para dudas o aclaraciones, contacte con Dumari.</div>
             <div class="company-footer">DUMARI - Materiales de Construcción</div>
           </div>
