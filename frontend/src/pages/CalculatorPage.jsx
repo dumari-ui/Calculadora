@@ -479,6 +479,7 @@ const CalculatorPage = () => {
             <div class="footer-note">• Material a pie de carro.</div>
             <div class="footer-note">• Precios sujetos a cambios sin previo aviso.</div>
             <div class="footer-text">Para dudas o aclaraciones, contacte con Dumari.</div>
+            <div class="phone-number">📱 Tel: 735 107 7055</div>
             <div class="company-footer">DUMARI - Materiales de Construcción</div>
           </div>
           
