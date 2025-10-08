@@ -367,9 +367,13 @@ const CalculatorPage = () => {
             }
             .footer-note {
               font-size: 11px;
-              color: #374151;
+              color: #1f2937;
               margin: 4px 0;
-              font-weight: 600;
+              font-weight: 700;
+              background: #fef3c7;
+              padding: 4px 8px;
+              border-radius: 4px;
+              border-left: 3px solid #f59e0b;
             }
             .company-footer {
               font-size: 12px;
