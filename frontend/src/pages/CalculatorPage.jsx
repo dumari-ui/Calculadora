@@ -137,16 +137,7 @@ const CalculatorPage = () => {
               color: #1f2937;
               line-height: 1.3;
             }
-            .mobile-header {
-              background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-              color: white;
-              padding: 12px;
-              text-align: center;
-              margin: -12px -12px 18px -12px;
-              font-size: 13px;
-              font-weight: bold;
-              box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            }
+            /* Encabezado removido */
             
             /* Company Header */
             .company-header {
