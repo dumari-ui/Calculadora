@@ -200,11 +200,11 @@ const CalculatorPage = () => {
             /* Client Info - HIGHLIGHTED */
             .client-section {
               background: linear-gradient(135deg, #fef3c7, #fbbf24);
-              border: 3px solid #f59e0b;
-              border-radius: 10px;
-              padding: 15px;
-              margin: 15px 0;
-              box-shadow: 0 4px 8px rgba(245, 158, 11, 0.2);
+              border: 2px solid #f59e0b;
+              border-radius: 8px;
+              padding: 10px;
+              margin: 10px 0;
+              box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2);
             }
             .client-title {
               font-size: 16px;
