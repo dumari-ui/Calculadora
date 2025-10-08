@@ -144,8 +144,8 @@ const CalculatorPage = () => {
               display: flex;
               align-items: center;
               justify-content: space-between;
-              margin-bottom: 20px;
-              padding-bottom: 15px;
+              margin-bottom: 12px;
+              padding-bottom: 8px;
               border-bottom: 2px solid #3b82f6;
             }
             .logo-section {
