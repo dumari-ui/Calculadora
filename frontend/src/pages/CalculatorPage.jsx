@@ -132,10 +132,10 @@ const CalculatorPage = () => {
             body { 
               font-family: Arial, sans-serif; 
               margin: 0;
-              padding: 12px; 
+              padding: 8px; 
               background: white;
               color: #1f2937;
-              line-height: 1.3;
+              line-height: 1.2;
             }
             /* Encabezado removido */
             
