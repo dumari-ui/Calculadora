@@ -456,6 +456,152 @@ const CalculatorPage = () => {
                     </div>
                   </DialogContent>
                 </Dialog>
+
+                {/* Preview Dialog */}
+                <Dialog open={showPreviewDialog} onOpenChange={setShowPreviewDialog}>
+                  <DialogContent className="sm:max-w-4xl max-h-[90vh] overflow-y-auto">
+                    <DialogHeader>
+                      <DialogTitle className="text-xl font-bold text-gray-800">
+                        Previsualización de la Cotización
+                      </DialogTitle>
+                    </DialogHeader>
+                    
+                    {/* PDF Preview */}
+                    <div className="bg-white border rounded-lg p-8 shadow-lg" style={{ fontFamily: 'Arial, sans-serif' }}>
+                      {/* Header */}
+                      <div className="flex items-start justify-between mb-8">
+                        <div className="flex items-center gap-4">
+                          <div className="bg-blue-600 text-white rounded-full w-16 h-16 flex items-center justify-center text-2xl font-bold">
+                            D
+                          </div>
+                          <div>
+                            <h1 className="text-3xl font-bold text-gray-800">DUMARI</h1>
+                            <p className="text-gray-600">Materiales de Construcción</p>
+                          </div>
+                        </div>
+                        <div className="text-right text-sm text-gray-500">
+                          <p>Fecha: {new Date().toLocaleDateString('es-MX', {
+                            day: '2-digit',
+                            month: 'long',
+                            year: 'numeric'
+                          })}</p>
+                          <p>Cotización #: COT-{Date.now().toString().slice(-6)}</p>
+                        </div>
+                      </div>
+
+                      {/* Title */}
+                      <div className="mb-8">
+                        <h2 className="text-2xl font-bold text-blue-600 mb-4">COTIZACIÓN DE LOSA</h2>
+                      </div>
+
+                      {/* Client Info */}
+                      <div className="mb-6">
+                        <h3 className="text-lg font-bold text-gray-800 mb-2">DATOS DEL CLIENTE:</h3>
+                        <p className="text-gray-700">Cliente: {clientData.name}</p>
+                        <p className="text-gray-700">Obra: {clientData.project}</p>
+                      </div>
+
+                      {/* Project Specs */}
+                      <div className="mb-6">
+                        <h3 className="text-lg font-bold text-gray-800 mb-2">ESPECIFICACIONES DEL PROYECTO:</h3>
+                        <div className="grid grid-cols-2 gap-4 text-gray-700">
+                          <p>Lado Largo: {measurements.longSide} {measurements.longSideUnit === 'meters' ? 'metros' : 'centímetros'}</p>
+                          <p>Lado Corto: {measurements.shortSide} {measurements.shortSideUnit === 'meters' ? 'metros' : 'centímetros'}</p>
+                          <p>Área Total: {results.area} m²</p>
+                          {results.discountPercentage > 0 && (
+                            <p>Descuento Aplicado: {results.discountPercentage}%</p>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Materials Table */}
+                      <div className="mb-8">
+                        <table className="w-full border border-gray-300">
+                          <thead className="bg-blue-600 text-white">
+                            <tr>
+                              <th className="border border-gray-300 px-4 py-2 text-left">Material</th>
+                              <th className="border border-gray-300 px-4 py-2 text-center">Cantidad</th>
+                              <th className="border border-gray-300 px-4 py-2 text-center">Unidad</th>
+                              <th className="border border-gray-300 px-4 py-2 text-center">Especificación</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr className="hover:bg-gray-50">
+                              <td className="border border-gray-300 px-4 py-2 font-medium">Semiviguetas</td>
+                              <td className="border border-gray-300 px-4 py-2 text-center font-bold">{results.semiviguetas.quantity}</td>
+                              <td className="border border-gray-300 px-4 py-2 text-center">piezas</td>
+                              <td className="border border-gray-300 px-4 py-2 text-center">Longitud: {results.semiviguetas.length}m c/u</td>
+                            </tr>
+                            <tr className="hover:bg-gray-50">
+                              <td className="border border-gray-300 px-4 py-2 font-medium">Bovedillas</td>
+                              <td className="border border-gray-300 px-4 py-2 text-center font-bold">{results.bovedillas.quantity}</td>
+                              <td className="border border-gray-300 px-4 py-2 text-center">piezas</td>
+                              <td className="border border-gray-300 px-4 py-2 text-center">15x25x77 cm</td>
+                            </tr>
+                            <tr className="hover:bg-gray-50">
+                              <td className="border border-gray-300 px-4 py-2 font-medium">Malla</td>
+                              <td className="border border-gray-300 px-4 py-2 text-center font-bold">{results.malla.area}</td>
+                              <td className="border border-gray-300 px-4 py-2 text-center">m²</td>
+                              <td className="border border-gray-300 px-4 py-2 text-center">6x6-10-10 + 10% traslape</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+
+                      {/* Price Summary */}
+                      <div className="bg-gray-50 border-2 border-blue-600 rounded-lg p-6">
+                        <div className="flex justify-between items-end">
+                          <div>
+                            {results.discountPercentage > 0 && (
+                              <div className="mb-2">
+                                <p className="text-gray-600 line-through">Subtotal: ${results.subtotalPrice.toLocaleString()}</p>
+                                <p className="text-red-600 font-medium">Descuento {results.discountPercentage}%: -${results.discountAmount.toLocaleString()}</p>
+                              </div>
+                            )}
+                          </div>
+                          <div className="text-right">
+                            <p className="text-2xl font-bold text-gray-800">TOTAL: ${results.totalPrice.toLocaleString()}</p>
+                            <p className="text-sm text-gray-600">Precio promedio: ${results.pricePerM2.toLocaleString()} por m²</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Footer */}
+                      <div className="mt-8 pt-6 border-t border-gray-200">
+                        <p className="text-sm text-gray-500 mb-2">Esta cotización tiene vigencia de 30 días.</p>
+                        <p className="text-sm text-gray-500 mb-4">Para dudas o aclaraciones, contacte con Dumari.</p>
+                        <p className="text-blue-600 font-bold">DUMARI - Materiales de Construcción</p>
+                      </div>
+                    </div>
+
+                    {/* Preview Actions */}
+                    <div className="flex gap-3 pt-4 border-t">
+                      <Button
+                        onClick={handleBackToForm}
+                        variant="outline"
+                        className="flex-1"
+                        disabled={isGeneratingPDF}
+                      >
+                        <ArrowLeft className="h-4 w-4 mr-2" />
+                        Editar Datos
+                      </Button>
+                      <Button
+                        onClick={handleGenerateQuotation}
+                        disabled={isGeneratingPDF}
+                        className="flex-1 bg-green-600 hover:bg-green-700"
+                      >
+                        {isGeneratingPDF ? (
+                          'Generando PDF...'
+                        ) : (
+                          <>
+                            <Download className="h-4 w-4 mr-2" />
+                            Descargar PDF
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                  </DialogContent>
+                </Dialog>
               </CardContent>
             </Card>
           </div>
