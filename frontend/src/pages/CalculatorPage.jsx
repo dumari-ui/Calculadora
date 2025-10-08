@@ -587,15 +587,14 @@ const CalculatorPage = () => {
                     </div>
 
                     {/* Preview Actions */}
-                    <div className="flex gap-2 pt-4 border-t">
+                    <div className="flex gap-3 pt-4 border-t">
                       <Button
                         onClick={handleBackToForm}
                         variant="outline"
                         className="flex-1"
-                        disabled={isGeneratingPDF}
                       >
                         <ArrowLeft className="h-4 w-4 mr-2" />
-                        Editar
+                        Editar Datos
                       </Button>
                       <Button
                         onClick={() => setShowPreviewDialog(false)}
@@ -606,26 +605,18 @@ const CalculatorPage = () => {
                       </Button>
                       <Button
                         onClick={handlePrintQuotation}
-                        variant="outline"
-                        className="flex-1 border-blue-600 text-blue-600 hover:bg-blue-50"
+                        className="flex-1 bg-blue-600 hover:bg-blue-700 text-white"
                       >
                         <Printer className="h-4 w-4 mr-2" />
-                        Imprimir
+                        Imprimir / Guardar
                       </Button>
-                      <Button
-                        onClick={handleGenerateQuotation}
-                        disabled={isGeneratingPDF}
-                        className="flex-1 bg-green-600 hover:bg-green-700"
-                      >
-                        {isGeneratingPDF ? (
-                          'Generando...'
-                        ) : (
-                          <>
-                            <Download className="h-4 w-4 mr-2" />
-                            Descargar PDF
-                          </>
-                        )}
-                      </Button>
+                    </div>
+                    
+                    {/* Instructions */}
+                    <div className="mt-3 p-3 bg-blue-50 rounded-lg">
+                      <p className="text-sm text-blue-700">
+                        💡 <strong>Para guardar como imagen:</strong> Usa "Imprimir/Guardar" y selecciona "Guardar como PDF" o toma captura de pantalla de esta vista.
+                      </p>
                     </div>
                   </DialogContent>
                 </Dialog>
