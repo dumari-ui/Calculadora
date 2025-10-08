@@ -92,12 +92,17 @@ const CalculatorPage = () => {
     }));
   };
 
-  const handleGenerateQuotation = async () => {
+  const handlePreviewQuotation = () => {
     if (!clientData.name.trim() || !clientData.project.trim()) {
       alert('Por favor completa el nombre del cliente y la obra');
       return;
     }
+    
+    setShowQuotationDialog(false);
+    setShowPreviewDialog(true);
+  };
 
+  const handleGenerateQuotation = async () => {
     setIsGeneratingPDF(true);
     
     try {
@@ -108,7 +113,7 @@ const CalculatorPage = () => {
         date: new Date()
       });
       
-      setShowQuotationDialog(false);
+      setShowPreviewDialog(false);
       setClientData({ name: '', project: '' });
     } catch (error) {
       console.error('Error generating PDF:', error);
@@ -116,6 +121,11 @@ const CalculatorPage = () => {
     } finally {
       setIsGeneratingPDF(false);
     }
+  };
+
+  const handleBackToForm = () => {
+    setShowPreviewDialog(false);
+    setShowQuotationDialog(true);
   };
 
   return (
