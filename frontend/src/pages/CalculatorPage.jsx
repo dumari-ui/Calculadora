@@ -586,6 +586,13 @@ const CalculatorPage = () => {
                         Editar Datos
                       </Button>
                       <Button
+                        onClick={() => setShowPreviewDialog(false)}
+                        variant="outline"
+                        className="flex-1"
+                      >
+                        Cerrar
+                      </Button>
+                      <Button
                         onClick={handleGenerateQuotation}
                         disabled={isGeneratingPDF}
                         className="flex-1 bg-green-600 hover:bg-green-700"
