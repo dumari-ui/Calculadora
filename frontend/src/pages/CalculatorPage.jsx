@@ -375,6 +375,16 @@ const CalculatorPage = () => {
               border-radius: 4px;
               border-left: 3px solid #f59e0b;
             }
+            .phone-number {
+              font-size: 12px;
+              color: #1d4ed8;
+              font-weight: bold;
+              margin: 6px 0;
+              background: #dbeafe;
+              padding: 4px 8px;
+              border-radius: 4px;
+              display: inline-block;
+            }
             .company-footer {
               font-size: 12px;
               color: #3b82f6;
