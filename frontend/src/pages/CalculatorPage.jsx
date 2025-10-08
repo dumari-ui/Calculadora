@@ -939,7 +939,8 @@ const CalculatorPage = () => {
                         <p className="text-sm text-gray-500 mb-2">Esta cotización tiene vigencia de 30 días.</p>
                         <p className="text-sm text-gray-800 font-bold mb-2 bg-yellow-100 px-2 py-1 rounded">• Material a pie de carro.</p>
                         <p className="text-sm text-gray-800 font-bold mb-4 bg-yellow-100 px-2 py-1 rounded">• Precios sujetos a cambios sin previo aviso.</p>
-                        <p className="text-sm text-gray-500 mb-4">Para dudas o aclaraciones, contacte con Dumari.</p>
+                        <p className="text-sm text-gray-500 mb-2">Para dudas o aclaraciones, contacte con Dumari.</p>
+                        <p className="text-sm text-blue-700 font-bold mb-4">📱 Tel: 735 107 7055</p>
                         <p className="text-blue-600 font-bold">DUMARI - Materiales de Construcción</p>
                       </div>
                     </div>
