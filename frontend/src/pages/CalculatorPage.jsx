@@ -322,10 +322,10 @@ const CalculatorPage = () => {
             }
             ` : ''}
             .final-price {
-              font-size: 32px;
+              font-size: 26px;
               font-weight: 900;
               color: #14532d;
-              margin: 8px 0;
+              margin: 5px 0;
               text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
               letter-spacing: 1px;
             }
