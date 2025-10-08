@@ -606,7 +606,7 @@ const CalculatorPage = () => {
                     </div>
 
                     {/* Preview Actions */}
-                    <div className="flex gap-3 pt-4 border-t">
+                    <div className="flex gap-2 pt-4 border-t">
                       <Button
                         onClick={handleBackToForm}
                         variant="outline"
@@ -614,7 +614,7 @@ const CalculatorPage = () => {
                         disabled={isGeneratingPDF}
                       >
                         <ArrowLeft className="h-4 w-4 mr-2" />
-                        Editar Datos
+                        Editar
                       </Button>
                       <Button
                         onClick={() => setShowPreviewDialog(false)}
@@ -624,12 +624,20 @@ const CalculatorPage = () => {
                         Cerrar
                       </Button>
                       <Button
+                        onClick={handlePrintQuotation}
+                        variant="outline"
+                        className="flex-1 border-blue-600 text-blue-600 hover:bg-blue-50"
+                      >
+                        <Printer className="h-4 w-4 mr-2" />
+                        Imprimir
+                      </Button>
+                      <Button
                         onClick={handleGenerateQuotation}
                         disabled={isGeneratingPDF}
                         className="flex-1 bg-green-600 hover:bg-green-700"
                       >
                         {isGeneratingPDF ? (
-                          'Generando PDF...'
+                          'Generando...'
                         ) : (
                           <>
                             <Download className="h-4 w-4 mr-2" />
