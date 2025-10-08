@@ -953,11 +953,11 @@ const CalculatorPage = () => {
                     </div>
 
                     {/* Preview Actions */}
-                    <div className="flex gap-2 pt-4 border-t">
+                    <div className="grid grid-cols-2 gap-2 pt-4 border-t">
                       <Button
                         onClick={handleBackToForm}
                         variant="outline"
-                        className="flex-1"
+                        className="col-span-1"
                       >
                         <ArrowLeft className="h-4 w-4 mr-2" />
                         Editar
@@ -965,15 +965,22 @@ const CalculatorPage = () => {
                       <Button
                         onClick={() => setShowPreviewDialog(false)}
                         variant="outline"
-                        className="flex-1"
+                        className="col-span-1"
                       >
                         Cerrar
                       </Button>
                       <Button
                         onClick={handleMobileQuotation}
-                        className="flex-1 bg-green-600 hover:bg-green-700 text-white"
+                        className="col-span-1 bg-blue-600 hover:bg-blue-700 text-white"
                       >
-                        📱 Guardar en Móvil
+                        <FileText className="h-4 w-4 mr-2" />
+                        PDF Optimizado
+                      </Button>
+                      <Button
+                        onClick={handleMobileQuotation}
+                        className="col-span-1 bg-green-600 hover:bg-green-700 text-white"
+                      >
+                        📱 Móvil
                       </Button>
                     </div>
                     
