@@ -353,11 +353,11 @@ const CalculatorPage = () => {
             
             /* Footer */
             .footer {
-              margin-top: 25px;
-              padding: 15px;
+              margin-top: 10px;
+              padding: 8px;
               background: #f8fafc;
-              border-radius: 8px;
-              border-top: 3px solid #3b82f6;
+              border-radius: 6px;
+              border-top: 2px solid #3b82f6;
               text-align: center;
             }
             .footer-text {
