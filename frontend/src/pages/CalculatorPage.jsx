@@ -157,14 +157,14 @@ const CalculatorPage = () => {
               background: linear-gradient(135deg, #3b82f6, #1d4ed8);
               color: white; 
               border-radius: 50%; 
-              width: 55px; 
-              height: 55px; 
+              width: 45px; 
+              height: 45px; 
               display: flex; 
               align-items: center; 
               justify-content: center; 
-              font-size: 22px; 
+              font-size: 18px; 
               font-weight: bold;
-              box-shadow: 0 3px 6px rgba(59, 130, 246, 0.3);
+              box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
             }
             .company-name { 
               font-size: 28px; 
