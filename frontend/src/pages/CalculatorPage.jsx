@@ -231,10 +231,10 @@ const CalculatorPage = () => {
             /* Project specs */
             .specs-section {
               background: #f1f5f9;
-              border-radius: 8px;
-              padding: 12px;
-              margin: 15px 0;
-              border-left: 4px solid #3b82f6;
+              border-radius: 6px;
+              padding: 8px;
+              margin: 8px 0;
+              border-left: 3px solid #3b82f6;
             }
             .specs-title {
               font-size: 13px;
