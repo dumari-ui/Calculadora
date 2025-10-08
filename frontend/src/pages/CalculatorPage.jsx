@@ -102,26 +102,7 @@ const CalculatorPage = () => {
     setShowPreviewDialog(true);
   };
 
-  const handleGenerateQuotation = async () => {
-    setIsGeneratingPDF(true);
-    
-    try {
-      await generateQuotationPDF({
-        clientData,
-        measurements,
-        results,
-        date: new Date()
-      });
-      
-      // Don't close dialog automatically, let user decide
-      alert('PDF descargado exitosamente en tu carpeta de descargas');
-    } catch (error) {
-      console.error('Error generating PDF:', error);
-      alert('Error al generar la cotización. Por favor intenta de nuevo.');
-    } finally {
-      setIsGeneratingPDF(false);
-    }
-  };
+  // Function removed - no PDF download needed
 
   const handleBackToForm = () => {
     setShowPreviewDialog(false);
