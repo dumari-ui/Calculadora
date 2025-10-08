@@ -711,29 +711,40 @@ const CalculatorPage = () => {
                         Cerrar
                       </Button>
                       <Button
-                        onClick={handlePrintQuotation}
-                        className="flex-1 bg-blue-600 hover:bg-blue-700 text-white"
+                        onClick={handleMobileQuotation}
+                        className="flex-1 bg-green-600 hover:bg-green-700 text-white"
                       >
-                        <Printer className="h-4 w-4 mr-2" />
-                        Ventana PDF
+                        📱 Guardar en Móvil
                       </Button>
                     </div>
                     
-                    {/* Instructions */}
-                    <div className="mt-3 p-4 bg-gradient-to-r from-blue-50 to-green-50 rounded-lg border border-blue-200">
-                      <h4 className="font-semibold text-blue-800 mb-2">📥 Opciones para Guardar:</h4>
-                      <div className="text-sm space-y-2">
+                    {/* Mobile Instructions */}
+                    <div className="mt-3 p-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border border-green-200">
+                      <h4 className="font-semibold text-green-800 mb-2">📱 Para Móvil/Celular:</h4>
+                      <div className="text-sm space-y-3">
                         <div className="flex items-start gap-2">
-                          <span className="text-blue-600 font-bold">1.</span>
-                          <span className="text-blue-700">
-                            <strong>Ventana PDF:</strong> Abre una ventana especial que permanece abierta. Luego usa Ctrl+P y selecciona "Guardar como PDF"
-                          </span>
+                          <span className="text-green-600 font-bold text-lg">📸</span>
+                          <div>
+                            <p className="text-green-700 font-medium">Captura de Pantalla:</p>
+                            <p className="text-green-600 text-xs mt-1">
+                              • <strong>Android:</strong> Vol- + Botón Encendido<br/>
+                              • <strong>iPhone:</strong> Vol+ + Botón Lateral
+                            </p>
+                          </div>
                         </div>
                         <div className="flex items-start gap-2">
-                          <span className="text-green-600 font-bold">2.</span>
-                          <span className="text-green-700">
-                            <strong>Captura de pantalla:</strong> Toma captura de esta previsualización directamente desde tu navegador
-                          </span>
+                          <span className="text-blue-600 font-bold text-lg">💾</span>
+                          <div>
+                            <p className="text-blue-700 font-medium">O desde el navegador:</p>
+                            <p className="text-blue-600 text-xs mt-1">
+                              Menú (⋮) → Compartir → Guardar como PDF
+                            </p>
+                          </div>
+                        </div>
+                        <div className="bg-green-100 p-2 rounded text-center">
+                          <p className="text-green-800 font-medium text-xs">
+                            👆 Usa "📱 Guardar en Móvil" - abre página optimizada para captura
+                          </p>
                         </div>
                       </div>
                     </div>
