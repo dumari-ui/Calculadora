@@ -188,11 +188,11 @@ const CalculatorPage = () => {
               background: linear-gradient(135deg, #3b82f6, #1d4ed8);
               color: white;
               text-align: center;
-              padding: 12px;
-              font-size: 18px;
+              padding: 8px;
+              font-size: 16px;
               font-weight: bold;
-              margin: 15px 0;
-              border-radius: 8px;
+              margin: 10px 0;
+              border-radius: 6px;
               text-transform: uppercase;
               letter-spacing: 1px;
             }
