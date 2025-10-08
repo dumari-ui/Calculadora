@@ -984,32 +984,34 @@ const CalculatorPage = () => {
                       </Button>
                     </div>
                     
-                    {/* Mobile Instructions */}
-                    <div className="mt-3 p-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border border-green-200">
-                      <h4 className="font-semibold text-green-800 mb-2">📱 Para Móvil/Celular:</h4>
+                    {/* PDF Instructions */}
+                    <div className="mt-3 p-4 bg-gradient-to-r from-blue-50 to-green-50 rounded-lg border border-blue-200">
+                      <h4 className="font-semibold text-blue-800 mb-3">📄 Opciones para Guardar PDF:</h4>
                       <div className="text-sm space-y-3">
                         <div className="flex items-start gap-2">
-                          <span className="text-green-600 font-bold text-lg">📸</span>
+                          <span className="text-blue-600 font-bold">📄</span>
                           <div>
-                            <p className="text-green-700 font-medium">Captura de Pantalla:</p>
-                            <p className="text-green-600 text-xs mt-1">
-                              • <strong>Android:</strong> Vol- + Botón Encendido<br/>
-                              • <strong>iPhone:</strong> Vol+ + Botón Lateral
+                            <p className="text-blue-700 font-medium">"PDF Optimizado":</p>
+                            <p className="text-blue-600 text-xs mt-1">
+                              Abre ventana con formato perfecto para PDF.<br/>
+                              <strong>Escritorio:</strong> Ctrl+P → Guardar como PDF
                             </p>
                           </div>
                         </div>
                         <div className="flex items-start gap-2">
-                          <span className="text-blue-600 font-bold text-lg">💾</span>
+                          <span className="text-green-600 font-bold">📱</span>
                           <div>
-                            <p className="text-blue-700 font-medium">O desde el navegador:</p>
-                            <p className="text-blue-600 text-xs mt-1">
-                              Menú (⋮) → Compartir → Guardar como PDF
+                            <p className="text-green-700 font-medium">"Móvil":</p>
+                            <p className="text-green-600 text-xs mt-1">
+                              Formato optimizado para captura de pantalla.<br/>
+                              <strong>Android:</strong> Vol- + Encendido | <strong>iPhone:</strong> Vol+ + Lateral
                             </p>
                           </div>
                         </div>
-                        <div className="bg-green-100 p-2 rounded text-center">
-                          <p className="text-green-800 font-medium text-xs">
-                            👆 Usa "📱 Guardar en Móvil" - abre página optimizada para captura
+                        <div className="bg-gradient-to-r from-blue-100 to-green-100 p-3 rounded-lg">
+                          <p className="text-gray-800 font-medium text-xs text-center">
+                            🎯 <strong>Ambos botones abren la misma página optimizada</strong><br/>
+                            💡 Elige según tu dispositivo: "PDF Optimizado" para PC/Laptop, "📱 Móvil" para celular
                           </p>
                         </div>
                       </div>
