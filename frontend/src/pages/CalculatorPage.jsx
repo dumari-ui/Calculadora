@@ -215,11 +215,11 @@ const CalculatorPage = () => {
               text-transform: uppercase;
             }
             .client-name {
-              font-size: 18px;
+              font-size: 15px;
               font-weight: bold;
               color: #92400e;
               text-align: center;
-              margin: 5px 0;
+              margin: 3px 0;
             }
             .client-project {
               font-size: 14px;
