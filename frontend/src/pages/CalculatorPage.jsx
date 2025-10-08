@@ -106,9 +106,21 @@ const CalculatorPage = () => {
   };
 
   const handleMobileQuotation = () => {
-    // Create a mobile-optimized view for easy screenshot
+    // Create enhanced mobile-optimized view with better highlighting
     const mobileWindow = window.open('', '_blank');
-    const quotationContent = document.querySelector('[data-print="quotation"]').innerHTML;
+    
+    // Get current date
+    const currentDate = new Date().toLocaleDateString('es-MX', {
+      day: '2-digit',
+      month: 'long', 
+      year: 'numeric'
+    });
+    
+    // Calculate values
+    const area = results.area;
+    const totalPrice = results.totalPrice;
+    const pricePerM2 = results.pricePerM2;
+    const hasDiscount = results.discountPercentage > 0;
     
     mobileWindow.document.write(`
       <html>
@@ -116,129 +128,366 @@ const CalculatorPage = () => {
           <title>Cotización Dumari - ${clientData.name}</title>
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
           <style>
-            * { box-sizing: border-box; }
+            * { box-sizing: border-box; margin: 0; padding: 0; }
             body { 
               font-family: Arial, sans-serif; 
               margin: 0;
-              padding: 15px; 
+              padding: 12px; 
               background: white;
-              color: black;
-              line-height: 1.4;
+              color: #1f2937;
+              line-height: 1.3;
             }
             .mobile-header {
-              background: #3b82f6;
+              background: linear-gradient(135deg, #3b82f6, #1d4ed8);
               color: white;
-              padding: 10px;
+              padding: 12px;
               text-align: center;
-              margin: -15px -15px 20px -15px;
-              font-size: 14px;
+              margin: -12px -12px 18px -12px;
+              font-size: 13px;
               font-weight: bold;
+              box-shadow: 0 2px 4px rgba(0,0,0,0.1);
             }
+            
+            /* Company Header */
+            .company-header {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              margin-bottom: 20px;
+              padding-bottom: 15px;
+              border-bottom: 2px solid #3b82f6;
+            }
+            .logo-section {
+              display: flex;
+              align-items: center;
+              gap: 12px;
+            }
+            .logo { 
+              background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+              color: white; 
+              border-radius: 50%; 
+              width: 55px; 
+              height: 55px; 
+              display: flex; 
+              align-items: center; 
+              justify-content: center; 
+              font-size: 22px; 
+              font-weight: bold;
+              box-shadow: 0 3px 6px rgba(59, 130, 246, 0.3);
+            }
+            .company-name { 
+              font-size: 28px; 
+              font-weight: bold;
+              color: #1f2937;
+              text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            }
+            .company-subtitle { 
+              font-size: 11px; 
+              color: #6b7280;
+              font-weight: 500;
+            }
+            .date-section { 
+              text-align: right;
+              font-size: 10px; 
+              color: #6b7280;
+            }
+            
+            /* Title */
+            .main-title {
+              background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+              color: white;
+              text-align: center;
+              padding: 12px;
+              font-size: 18px;
+              font-weight: bold;
+              margin: 15px 0;
+              border-radius: 8px;
+              text-transform: uppercase;
+              letter-spacing: 1px;
+            }
+            
+            /* Client Info - HIGHLIGHTED */
+            .client-section {
+              background: linear-gradient(135deg, #fef3c7, #fbbf24);
+              border: 3px solid #f59e0b;
+              border-radius: 10px;
+              padding: 15px;
+              margin: 15px 0;
+              box-shadow: 0 4px 8px rgba(245, 158, 11, 0.2);
+            }
+            .client-title {
+              font-size: 16px;
+              font-weight: bold;
+              color: #92400e;
+              margin-bottom: 8px;
+              text-align: center;
+              text-transform: uppercase;
+            }
+            .client-name {
+              font-size: 18px;
+              font-weight: bold;
+              color: #92400e;
+              text-align: center;
+              margin: 5px 0;
+            }
+            .client-project {
+              font-size: 14px;
+              color: #b45309;
+              text-align: center;
+              font-weight: 500;
+            }
+            
+            /* Project specs */
+            .specs-section {
+              background: #f1f5f9;
+              border-radius: 8px;
+              padding: 12px;
+              margin: 15px 0;
+              border-left: 4px solid #3b82f6;
+            }
+            .specs-title {
+              font-size: 13px;
+              font-weight: bold;
+              color: #3b82f6;
+              margin-bottom: 8px;
+            }
+            .specs-grid {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 8px;
+              font-size: 11px;
+            }
+            .spec-item {
+              background: white;
+              padding: 6px;
+              border-radius: 4px;
+              border: 1px solid #e2e8f0;
+            }
+            
+            /* Materials Table */
             table { 
               width: 100%; 
               border-collapse: collapse; 
               margin: 15px 0;
-              font-size: 12px;
+              font-size: 11px;
+              box-shadow: 0 2px 4px rgba(0,0,0,0.1);
             }
             th, td { 
-              border: 1px solid #333; 
+              border: 1px solid #374151; 
               padding: 8px 4px; 
-              text-align: left; 
+              text-align: center; 
             }
             th { 
-              background-color: #3b82f6; 
+              background: linear-gradient(135deg, #3b82f6, #1d4ed8);
               color: white; 
               font-weight: bold;
-              font-size: 11px;
-            }
-            .header { 
-              display: flex; 
-              justify-content: space-between; 
-              margin-bottom: 20px; 
-              align-items: center;
-              flex-wrap: wrap;
-            }
-            .logo { 
-              background-color: #3b82f6; 
-              color: white; 
-              border-radius: 50%; 
-              width: 50px; 
-              height: 50px; 
-              display: flex; 
-              align-items: center; 
-              justify-content: center; 
-              font-size: 20px; 
-              font-weight: bold; 
-            }
-            .company-info h1 { 
-              font-size: 24px; 
-              margin: 0; 
-              color: #1f2937;
-            }
-            .company-info p { 
-              font-size: 12px; 
-              margin: 0; 
-              color: #6b7280;
-            }
-            .date-info { 
-              font-size: 10px; 
-              color: #6b7280;
-              text-align: right;
-            }
-            .price-box { 
-              border: 2px solid #3b82f6; 
-              background-color: #f8fafc; 
-              padding: 15px; 
-              border-radius: 8px; 
-              margin-top: 15px; 
-              text-align: center;
-            }
-            .total-price {
-              font-size: 20px;
-              font-weight: bold;
-              color: #1f2937;
-              margin: 5px 0;
-            }
-            .section-title {
-              font-size: 14px;
-              font-weight: bold;
-              color: #3b82f6;
-              margin: 15px 0 8px 0;
-            }
-            .client-info, .project-info {
-              background: #f9fafb;
-              padding: 10px;
-              border-radius: 5px;
-              margin: 10px 0;
-              font-size: 12px;
-            }
-            .footer {
-              margin-top: 20px;
-              padding-top: 15px;
-              border-top: 1px solid #e5e7eb;
               font-size: 10px;
-              color: #6b7280;
+            }
+            .material-name {
+              font-weight: bold;
+              text-align: left;
+            }
+            .quantity-cell {
+              font-weight: bold;
+              font-size: 12px;
+              background: #f0f9ff;
+              color: #1e40af;
+            }
+            
+            /* PRICE SECTION - SUPER HIGHLIGHTED */
+            .price-section { 
+              background: linear-gradient(135deg, #dcfce7, #16a34a);
+              border: 4px solid #16a34a; 
+              border-radius: 12px;
+              padding: 20px; 
+              margin: 20px 0;
               text-align: center;
+              box-shadow: 0 6px 12px rgba(22, 163, 74, 0.3);
+              position: relative;
+            }
+            .price-section::before {
+              content: '💰';
+              position: absolute;
+              top: -15px;
+              left: 50%;
+              transform: translateX(-50%);
+              background: #16a34a;
+              padding: 8px 12px;
+              border-radius: 20px;
+              font-size: 20px;
+            }
+            ${hasDiscount ? `
+            .original-price {
+              font-size: 16px;
+              color: #7f1d1d;
+              text-decoration: line-through;
+              margin-bottom: 5px;
+            }
+            .discount-info {
+              font-size: 12px;
+              color: #dc2626;
+              font-weight: bold;
+              margin-bottom: 8px;
+            }
+            ` : ''}
+            .final-price {
+              font-size: 32px;
+              font-weight: 900;
+              color: #14532d;
+              margin: 8px 0;
+              text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+              letter-spacing: 1px;
+            }
+            .price-label {
+              font-size: 14px;
+              color: #16a34a;
+              font-weight: bold;
+              text-transform: uppercase;
+            }
+            .price-detail {
+              font-size: 12px;
+              color: #15803d;
+              margin-top: 8px;
+              font-weight: 500;
+            }
+            .area-info {
+              background: rgba(255,255,255,0.7);
+              border-radius: 6px;
+              padding: 8px;
+              margin-top: 10px;
+              font-size: 13px;
+              color: #14532d;
+              font-weight: bold;
+            }
+            
+            /* Footer */
+            .footer {
+              margin-top: 25px;
+              padding: 15px;
+              background: #f8fafc;
+              border-radius: 8px;
+              border-top: 3px solid #3b82f6;
+              text-align: center;
+            }
+            .footer-text {
+              font-size: 10px;
+              color: #64748b;
+              margin: 3px 0;
+            }
+            .company-footer {
+              font-size: 12px;
+              color: #3b82f6;
+              font-weight: bold;
+              margin-top: 8px;
             }
           </style>
         </head>
         <body>
           <div class="mobile-header">
-            📱 Toma captura de pantalla de esta cotización 📸
+            📱 COTIZACIÓN DUMARI - LISTA PARA GUARDAR 📸
           </div>
-          ${quotationContent}
+          
+          <!-- Company Header -->
+          <div class="company-header">
+            <div class="logo-section">
+              <div class="logo">D</div>
+              <div>
+                <div class="company-name">DUMARI</div>
+                <div class="company-subtitle">Materiales de Construcción</div>
+              </div>
+            </div>
+            <div class="date-section">
+              <div>Fecha: ${currentDate}</div>
+              <div>Cotización #: COT-${Date.now().toString().slice(-6)}</div>
+            </div>
+          </div>
+          
+          <!-- Title -->
+          <div class="main-title">Cotización de Losa</div>
+          
+          <!-- CLIENT INFO - HIGHLIGHTED -->
+          <div class="client-section">
+            <div class="client-title">📋 Datos del Cliente</div>
+            <div class="client-name">${clientData.name}</div>
+            <div class="client-project">${clientData.project}</div>
+          </div>
+          
+          <!-- Project Specs -->
+          <div class="specs-section">
+            <div class="specs-title">📐 Especificaciones del Proyecto</div>
+            <div class="specs-grid">
+              <div class="spec-item">
+                <strong>Lado Largo:</strong><br>${measurements.longSide} ${measurements.longSideUnit === 'meters' ? 'm' : 'cm'}
+              </div>
+              <div class="spec-item">
+                <strong>Lado Corto:</strong><br>${measurements.shortSide} ${measurements.shortSideUnit === 'meters' ? 'm' : 'cm'}
+              </div>
+              <div class="spec-item">
+                <strong>Área Total:</strong><br>${area} m²
+              </div>
+              ${hasDiscount ? `<div class="spec-item">
+                <strong>Descuento:</strong><br>${results.discountPercentage}%
+              </div>` : ''}
+            </div>
+          </div>
+          
+          <!-- Materials Table -->
+          <table>
+            <thead>
+              <tr>
+                <th>Material</th>
+                <th>Cantidad</th>
+                <th>Unidad</th>
+                <th>Especificación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="material-name">Semiviguetas</td>
+                <td class="quantity-cell">${results.semiviguetas.quantity}</td>
+                <td>piezas</td>
+                <td>Long: ${results.semiviguetas.length}m c/u</td>
+              </tr>
+              <tr>
+                <td class="material-name">Bovedillas</td>
+                <td class="quantity-cell">${results.bovedillas.quantity}</td>
+                <td>piezas</td>
+                <td>15x25x77 cm</td>
+              </tr>
+              <tr>
+                <td class="material-name">Malla</td>
+                <td class="quantity-cell">${results.malla.area}</td>
+                <td>m²</td>
+                <td>6x6-10-10 + 10%</td>
+              </tr>
+            </tbody>
+          </table>
+          
+          <!-- PRICE SECTION - SUPER HIGHLIGHTED -->
+          <div class="price-section">
+            ${hasDiscount ? `
+            <div class="original-price">$${results.subtotalPrice.toLocaleString()}</div>
+            <div class="discount-info">Descuento ${results.discountPercentage}%: -$${results.discountAmount.toLocaleString()}</div>
+            ` : ''}
+            <div class="final-price">$${totalPrice.toLocaleString()}</div>
+            <div class="price-label">${hasDiscount ? 'Precio Final' : 'Precio Total'}</div>
+            <div class="price-detail">Precio promedio: $${pricePerM2.toLocaleString()} por m²</div>
+            <div class="area-info">Área: ${area} m² | ${clientData.name}</div>
+          </div>
+          
+          <!-- Footer -->
           <div class="footer">
-            <p>💡 Para guardar: Toma captura de pantalla completa</p>
-            <p>📱 Android: Vol- + Encendido | iPhone: Vol+ + Botón lateral</p>
+            <div class="footer-text">Esta cotización tiene vigencia de 30 días.</div>
+            <div class="footer-text">Para dudas o aclaraciones, contacte con Dumari.</div>
+            <div class="company-footer">DUMARI - Materiales de Construcción</div>
           </div>
+          
           <script>
-            // Ajustar para móvil
             setTimeout(function() {
-              // Mostrar alerta con instrucciones para móvil
               if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
-                alert('📱 COTIZACIÓN LISTA PARA GUARDAR\\n\\n📸 CAPTURA DE PANTALLA:\\n• Android: Vol- + Botón Encendido\\n• iPhone: Vol+ + Botón Lateral\\n\\n💾 O usa el menú de compartir del navegador para guardar como PDF\\n\\n✅ Esta página permanecerá abierta');
+                alert('📱 COTIZACIÓN LISTA\\n\\n👤 CLIENTE: ${clientData.name}\\n💰 TOTAL: $${totalPrice.toLocaleString()}\\n\\n📸 CAPTURA DE PANTALLA:\\n• Android: Vol- + Encendido\\n• iPhone: Vol+ + Lateral\\n\\n✅ Página permanecerá abierta');
               }
-            }, 800);
+            }, 1000);
           </script>
         </body>
       </html>
