@@ -113,8 +113,8 @@ const CalculatorPage = () => {
         date: new Date()
       });
       
-      setShowPreviewDialog(false);
-      setClientData({ name: '', project: '' });
+      // Don't close dialog automatically, let user decide
+      alert('PDF descargado exitosamente en tu carpeta de descargas');
     } catch (error) {
       console.error('Error generating PDF:', error);
       alert('Error al generar la cotización. Por favor intenta de nuevo.');
